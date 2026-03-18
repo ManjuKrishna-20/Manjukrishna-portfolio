@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manju Krishna M — DevOps & Cloud Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070d1a;
+  --bg2: #0d1628;
+  --bg3: #111e35;
+  --accent: #00c8ff;
+  --accent2: #7b5cff;
+  --green: #00e5a0;
+  --text: #e8f0fe;
+  --muted: #7a8fad;
+  --border: rgba(0,200,255,0.12);
+  --card: rgba(13,22,40,0.9);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:2px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(7,13,26,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent);letter-spacing:1px;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;letter-spacing:0.5px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;padding:8px 20px;border-radius:30px;font-size:0.85rem;font-weight:500;text-decoration:none;transition:opacity 0.2s;}
+.nav-cta:hover{opacity:0.85;}
+
+/* HERO */
+#home{min-height:100vh;display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,200,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.04) 1px,transparent 1px);background-size:60px 60px;}
+.hero-orb1{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,0.15) 0%,transparent 65%);top:-200px;right:-100px;pointer-events:none;}
+.hero-orb2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,255,0.1) 0%,transparent 65%);bottom:-100px;left:-50px;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:720px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,255,0.1);border:1px solid rgba(0,200,255,0.25);border-radius:30px;padding:6px 16px;font-size:0.8rem;color:var(--accent);font-weight:500;letter-spacing:0.5px;margin-bottom:1.5rem;}
+.hero-tag-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.05;margin-bottom:1rem;letter-spacing:-1px;}
+h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:2rem;font-weight:300;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;padding:13px 30px;border-radius:30px;font-size:0.9rem;font-weight:500;text-decoration:none;transition:transform 0.2s,opacity 0.2s;}
+.btn-primary:hover{transform:translateY(-2px);opacity:0.9;}
+.btn-secondary{border:1px solid var(--border);color:var(--accent);padding:12px 28px;border-radius:30px;font-size:0.9rem;font-weight:500;text-decoration:none;transition:background 0.2s,border-color 0.2s;}
+.btn-secondary:hover{background:rgba(0,200,255,0.08);border-color:rgba(0,200,255,0.4);}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;}
+.stat{border-left:2px solid var(--accent2);padding-left:16px;}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--text);}
+.stat-lbl{font-size:0.78rem;color:var(--muted);font-weight:400;}
+
+/* SECTIONS */
+section{padding:90px 5%;}
+.section-header{margin-bottom:3.5rem;}
+.section-tag{font-size:0.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.2;}
+.section-title span{color:var(--accent);}
+.section-line{width:50px;height:3px;background:linear-gradient(to right,var(--accent2),var(--accent));border-radius:2px;margin-top:16px;}
+
+/* ABOUT */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-text p{color:var(--muted);margin-bottom:1.2rem;font-weight:300;font-size:1.02rem;}
+.about-text p strong{color:var(--text);font-weight:500;}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1.5rem;}
+.highlight-item{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.hi-icon{width:32px;height:32px;border-radius:8px;background:rgba(0,200,255,0.1);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.hi-text{font-size:0.85rem;color:var(--text);font-weight:500;}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;}
+.about-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:var(--accent);}
+.about-info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:0.88rem;}
+.about-info-row:last-child{border-bottom:none;}
+.about-info-row span:first-child{color:var(--muted);}
+.about-info-row span:last-child{color:var(--text);font-weight:500;}
+.open-work{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.3);border-radius:30px;padding:8px 16px;font-size:0.82rem;color:var(--green);font-weight:500;margin-top:1.2rem;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:border-color 0.3s,transform 0.2s;}
+.skill-card:hover{border-color:rgba(0,200,255,0.35);transform:translateY(-3px);}
+.skill-card-header{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;}
+.skill-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.skill-icon-aws{background:rgba(255,153,0,0.15);}
+.skill-icon-azure{background:rgba(0,160,220,0.15);}
+.skill-icon-devops{background:rgba(123,92,255,0.15);}
+.skill-icon-linux{background:rgba(255,220,50,0.15);}
+.skill-icon-dev{background:rgba(0,229,160,0.15);}
+.skill-icon-net{background:rgba(0,200,255,0.15);}
+.skill-card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;}
+.skill-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{font-size:0.78rem;font-weight:500;padding:4px 12px;border-radius:20px;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,0.03);transition:color 0.2s,border-color 0.2s;}
+.pill:hover{color:var(--accent);border-color:rgba(0,200,255,0.35);}
+
+/* EXPERIENCE */
+#experience{background:var(--bg2);}
+.timeline{position:relative;padding-left:40px;}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent2),var(--accent),transparent);}
+.timeline-item{position:relative;margin-bottom:3rem;}
+.timeline-item::before{content:'';position:absolute;left:-34px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg2);box-shadow:0 0 12px rgba(123,92,255,0.5);}
+.timeline-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem 1.75rem;transition:border-color 0.3s;}
+.timeline-card:hover{border-color:rgba(0,200,255,0.3);}
+.timeline-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:0.5rem;}
+.timeline-role{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;}
+.timeline-date{font-size:0.78rem;color:var(--accent);background:rgba(0,200,255,0.1);border:1px solid rgba(0,200,255,0.2);border-radius:20px;padding:3px 12px;white-space:nowrap;}
+.timeline-company{font-size:0.88rem;color:var(--accent2);font-weight:500;margin-bottom:1rem;}
+.timeline-section-label{font-size:0.72rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin:12px 0 8px;}
+.tl-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;font-size:0.9rem;color:var(--muted);}
+.tl-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:9px;}
+.tl-row strong{color:var(--text);font-weight:500;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem;}
+.tl-tag{font-size:0.72rem;padding:3px 10px;border-radius:12px;background:rgba(123,92,255,0.1);border:1px solid rgba(123,92,255,0.2);color:var(--accent2);}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.75rem;transition:border-color 0.3s,transform 0.2s;position:relative;overflow:hidden;}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--accent2),var(--accent));}
+.project-card:hover{border-color:rgba(0,200,255,0.3);transform:translateY(-4px);}
+.project-type{font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);margin-bottom:10px;}
+.project-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:10px;}
+.project-desc{font-size:0.88rem;color:var(--muted);line-height:1.65;margin-bottom:1.2rem;}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.project-tag{font-size:0.72rem;padding:3px 10px;border-radius:12px;background:rgba(0,200,255,0.07);border:1px solid rgba(0,200,255,0.15);color:var(--accent);}
+
+/* EDUCATION */
+#education{background:var(--bg2);}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;}
+.edu-year{font-size:0.75rem;color:var(--accent);font-weight:600;letter-spacing:1px;margin-bottom:8px;}
+.edu-degree{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px;}
+.edu-field{font-size:0.85rem;color:var(--accent2);font-weight:500;margin-bottom:6px;}
+.edu-college{font-size:0.83rem;color:var(--muted);}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.contact-info{display:flex;flex-direction:column;gap:16px;}
+.contact-item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;}
+.contact-icon{width:40px;height:40px;border-radius:10px;background:rgba(0,200,255,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.contact-label{font-size:0.75rem;color:var(--muted);font-weight:500;}
+.contact-value{font-size:0.92rem;color:var(--text);font-weight:500;}
+.contact-cta{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;text-align:center;}
+.contact-cta h3{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:0.8rem;}
+.contact-cta p{color:var(--muted);font-size:0.92rem;margin-bottom:1.5rem;}
+.social-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.social-btn{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:25px;border:1px solid var(--border);color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;transition:all 0.2s;}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,200,255,0.06);}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:30px 5%;text-align:center;color:var(--muted);font-size:0.82rem;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp 0.7s ease forwards;}
+.delay-1{animation-delay:0.1s;}
+.delay-2{animation-delay:0.2s;}
+.delay-3{animation-delay:0.35s;}
+.delay-4{animation-delay:0.5s;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .hero-stats{gap:1.5rem;}
+  .timeline{padding-left:24px;}
+  .timeline-header{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MK.</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:your@email.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-content">
+    <div class="hero-tag fade-up"><span class="hero-tag-dot"></span> Open to Full-Time Opportunities</div>
+    <h1 class="fade-up delay-1">Manju<br><span>Krishna M</span></h1>
+    <p class="hero-sub fade-up delay-2">DevOps & Cloud Engineer — deploying real-world applications on AWS & Azure, automating CI/CD pipelines, and building scalable cloud infrastructure.</p>
+    <div class="hero-btns fade-up delay-3">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn-secondary">View Experience</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="stat"><div class="stat-num">2</div><div class="stat-lbl">Internships</div></div>
+      <div class="stat"><div class="stat-num">AWS+Azure</div><div class="stat-lbl">Multi-Cloud</div></div>
+      <div class="stat"><div class="stat-num">FastAPI</div><div class="stat-lbl">Real Projects</div></div>
+      <div class="stat"><div class="stat-num">CI/CD</div><div class="stat-lbl">GitHub Actions</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Who I <span>Am</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>DevOps & Cloud Engineer</strong> with hands-on experience across <strong>2 internships</strong> — Codework and Marcello Tech. I have real-world experience deploying production applications on both <strong>AWS and Azure</strong>.</p>
+      <p>At Codework, I deployed a <strong>FastAPI application</strong> using both EC2 (server-based) and AWS Lambda + API Gateway (serverless), built <strong>GitHub Actions CI/CD pipelines</strong>, and deployed web apps on <strong>Azure App Service</strong>.</p>
+      <p>My final year project was a <strong>Smart Campus Surveillance System</strong> using Python, Computer Vision, and Deep Learning — demonstrating applied AI skills beyond core DevOps.</p>
+      <p>I'm passionate about building <strong>scalable, reliable, automated systems</strong> and actively seeking a full-time Cloud / DevOps Engineer role.</p>
+      <div class="about-highlights">
+        <div class="highlight-item"><div class="hi-icon">☁️</div><div class="hi-text">Multi-Cloud AWS + Azure</div></div>
+        <div class="highlight-item"><div class="hi-icon">⚙️</div><div class="hi-text">CI/CD Automation</div></div>
+        <div class="highlight-item"><div class="hi-icon">🐳</div><div class="hi-text">Docker & Containers</div></div>
+        <div class="highlight-item"><div class="hi-icon">🐧</div><div class="hi-text">Linux Administration</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="about-card">
+        <h3>Personal Info</h3>
+        <div class="about-info-row"><span>Name</span><span>Manju Krishna M</span></div>
+        <div class="about-info-row"><span>Role</span><span>DevOps Intern @ Codework</span></div>
+        <div class="about-info-row"><span>Location</span><span>Chennai, Tamil Nadu</span></div>
+        <div class="about-info-row"><span>Experience</span><span>2 Internships</span></div>
+        <div class="about-info-row"><span>Education</span><span>B.E. (Final Year)</span></div>
+        <div class="about-info-row"><span>Specialisation</span><span>Cloud & DevOps</span></div>
+        <div class="about-info-row"><span>Email</span><span>your@email.com</span></div>
+      </div>
+      <div class="open-work"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;"></span> Actively seeking full-time Cloud / DevOps Engineer roles</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-tag">Technical Skills</div>
+    <h2 class="section-title">What I <span>Work With</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon skill-icon-aws">☁️</div>
+        <div class="skill-card-title">AWS Services</div>
+      </div>
+      <div class="skill-pills">
+        <span class="pill">EC2</span><span class="pill">S3</span><span class="pill">IAM</span><span class="pill">VPC</span><span class="pill">Lambda</span><span class="pill">API Gateway</span><span class="pill">CloudWatch</span><span class="pill">RDS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon skill-icon-azure">🔷</div>
+        <div class="skill-card-title">Azure Services</div>
+      </div>
+      <div class="skill-pills">
+        <span class="pill">App Service</span><span class="pill">Virtual Machines</span><span class="pill">Storage Accounts</span><span class="pill">Resource Groups</span><span class="pill">Azure AD</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon skill-icon-devops">⚙️</div>
+        <div class="skill-card-title">DevOps & CI/CD</div>
+      </div>
+      <div class="skill-pills">
+        <span class="pill">GitHub Actions</span><span class="pill">Docker</span><span class="pill">Jenkins</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Kubernetes</span><span class="pill">CI/CD Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon skill-icon-linux">🐧</div>
+        <div class="skill-card-title">Linux & OS</div>
+      </div>
+      <div class="skill-pills">
+        <span class="pill">Ubuntu</span><span class="pill">Bash Scripting</span><span class="pill">systemctl</span><span class="pill">SSH</span><span class="pill">Cron Jobs</span><span class="pill">Log Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon skill-icon-dev">🐍</div>
+        <div class="skill-card-title">Programming</div>
+      </div>
+      <div class="skill-pills">
+        <span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">Bash</span><span class="pill">Computer Vision</span><span class="pill">Deep Learning</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon skill-icon-net">📡</div>
+        <div class="skill-card-title">Fundamentals</div>
+      </div>
+      <div class="skill-pills">
+        <span class="pill">Networking</span><span class="pill">Cloud Concepts</span><span class="pill">Serverless</span><span class="pill">Automation</span><span class="pill">IAM Security</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <div class="section-tag">Work Experience</div>
+    <h2 class="section-title">My <span>Journey</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">DevOps Intern</div>
+          <div class="timeline-date">Dec 2024 – Present</div>
+        </div>
+        <div class="timeline-company">Codework · Chennai, Tamil Nadu</div>
+
+        <div class="timeline-section-label">☁️ AWS — Server & Serverless</div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Deployed a real-time <strong>FastAPI application on AWS EC2</strong> — configured Linux server, set up security groups, Nginx reverse proxy for production access</span></div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Deployed FastAPI using <strong>AWS Lambda + API Gateway</strong> (serverless) — eliminating server management, reducing cost, enabling auto-scaling</span></div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Hands-on with EC2, S3, IAM, VPC, CloudWatch, RDS, Lambda, API Gateway in real project contexts</span></div>
+
+        <div class="timeline-section-label">🔷 Azure — App Deployments</div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Deployed web application on <strong>Azure App Service</strong> — managed app settings, deployment configuration, and scaling</span></div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Gained hands-on experience with Azure VMs, Storage Accounts, Resource Groups, and Azure Active Directory</span></div>
+
+        <div class="timeline-section-label">⚙️ CI/CD — GitHub Actions</div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Built end-to-end <strong>GitHub Actions CI/CD pipelines</strong> — automated build, test, and deploy to both AWS and Azure</span></div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Integrated Docker containerisation into CI/CD workflows — auto-deploy containers on code push</span></div>
+
+        <div class="tl-tags">
+          <span class="tl-tag">AWS EC2</span><span class="tl-tag">Lambda</span><span class="tl-tag">API Gateway</span><span class="tl-tag">Azure App Service</span><span class="tl-tag">GitHub Actions</span><span class="tl-tag">Docker</span><span class="tl-tag">FastAPI</span><span class="tl-tag">Linux</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Cloud Intern</div>
+          <div class="timeline-date">Jan 2025 – Mar 2025</div>
+        </div>
+        <div class="timeline-company">Marcello Tech · Trichy, Tamil Nadu</div>
+
+        <div class="tl-row"><span class="tl-dot"></span><span>Gained strong foundational knowledge of <strong>AWS cloud services</strong> — EC2, S3, IAM, VPC through hands-on practical labs</span></div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Learned Docker from basics — built images, ran containers, managed volumes and networks</span></div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Practiced Git version control — branching, merging, conflict resolution, GitHub collaboration</span></div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Built hands-on <strong>Linux (Ubuntu)</strong> skills — permissions, package management, service monitoring, SSH</span></div>
+        <div class="tl-row"><span class="tl-dot"></span><span>Built and deployed a <strong>mini project</strong> applying AWS, Docker, Git, and Linux end-to-end</span></div>
+
+        <div class="tl-tags">
+          <span class="tl-tag">AWS</span><span class="tl-tag">Docker</span><span class="tl-tag">Git</span><span class="tl-tag">Linux</span><span class="tl-tag">Cloud Fundamentals</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-tag">Projects</div>
+    <h2 class="section-title">What I've <span>Built</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-type">AWS · Serverless</div>
+      <div class="project-title">FastAPI Serverless Deployment</div>
+      <div class="project-desc">Deployed a production FastAPI application using AWS Lambda and API Gateway — serverless architecture for auto-scaling, zero server management, and cost efficiency.</div>
+      <div class="project-tags"><span class="project-tag">AWS Lambda</span><span class="project-tag">API Gateway</span><span class="project-tag">FastAPI</span><span class="project-tag">Python</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">AWS · Server-Based</div>
+      <div class="project-title">FastAPI EC2 Production Server</div>
+      <div class="project-desc">Deployed FastAPI app on AWS EC2 — full Linux server setup, Nginx reverse proxy configuration, security groups, and environment management for production access.</div>
+      <div class="project-tags"><span class="project-tag">AWS EC2</span><span class="project-tag">Nginx</span><span class="project-tag">FastAPI</span><span class="project-tag">Linux</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">Azure · Web App</div>
+      <div class="project-title">Azure App Service Deployment</div>
+      <div class="project-desc">Deployed a web application on Azure App Service — managed deployment slots, app settings, scaling configuration, and integrated with GitHub Actions for automated deployment.</div>
+      <div class="project-tags"><span class="project-tag">Azure App Service</span><span class="project-tag">GitHub Actions</span><span class="project-tag">CI/CD</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">CI/CD · Automation</div>
+      <div class="project-title">GitHub Actions CI/CD Pipeline</div>
+      <div class="project-desc">Built automated GitHub Actions pipelines for deploying containerised applications to both AWS and Azure — including build, test, Docker image push, and deploy stages.</div>
+      <div class="project-tags"><span class="project-tag">GitHub Actions</span><span class="project-tag">Docker</span><span class="project-tag">AWS</span><span class="project-tag">Azure</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">AI · Final Year Project</div>
+      <div class="project-title">Smart Campus Surveillance System</div>
+      <div class="project-desc">Final year project using Python, Computer Vision, and Deep Learning for real-time object detection, face recognition, and behaviour analysis on a college campus.</div>
+      <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Computer Vision</span><span class="project-tag">Deep Learning</span><span class="project-tag">OpenCV</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">Cloud · Intern Project</div>
+      <div class="project-title">Cloud Infrastructure Mini Project</div>
+      <div class="project-desc">Built and deployed a cloud-based mini project at Marcello Tech — applying AWS, Docker, Git, and Linux skills together to deliver a complete DevOps workflow end-to-end.</div>
+      <div class="project-tags"><span class="project-tag">AWS</span><span class="project-tag">Docker</span><span class="project-tag">Git</span><span class="project-tag">Linux</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <div class="section-tag">Education</div>
+    <h2 class="section-title">Academic <span>Background</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">2021 – 2025</div>
+      <div class="edu-degree">Bachelor of Engineering</div>
+      <div class="edu-field">Computer Science / ECE (Final Year)</div>
+      <div class="edu-college">Your College Name, Tamil Nadu</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">Contact</div>
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-label">Location</div><div class="contact-value">Chennai, Tamil Nadu, India</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div><div class="contact-label">Email</div><div class="contact-value">your@email.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div><div class="contact-label">Current Role</div><div class="contact-value">DevOps Intern @ Codework</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🎯</div>
+        <div><div class="contact-label">Looking For</div><div class="contact-value">Cloud / DevOps Engineer (Full-Time)</div></div>
+      </div>
+    </div>
+    <div class="contact-cta">
+      <h3>Open to <span style="color:var(--accent);">Opportunities</span></h3>
+      <p>Feel free to reach out for full-time Cloud / DevOps roles, collaborations, or just to connect!</p>
+      <div class="social-links">
+        <a href="https://linkedin.com/in/your-profile" class="social-btn" target="_blank">💼 LinkedIn</a>
+        <a href="https://github.com/your-username" class="social-btn" target="_blank">🐙 GitHub</a>
+        <a href="mailto:your@email.com" class="social-btn">📧 Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Manju Krishna M · DevOps & Cloud Engineer · Built with passion 🚀</p>
+</footer>
+
+<script>
+// Smooth scroll active nav
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+  });
+});
+
+// Intersection observer fade-in for cards
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.skill-card, .timeline-card, .project-card, .edu-card, .contact-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
